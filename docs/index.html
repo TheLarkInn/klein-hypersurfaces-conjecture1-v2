@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptional Hodge Characters of Klein Hypersurfaces</title>
+<meta name="description" content="The exceptional denominators of Klein hypersurfaces, determined for every even dimension from 2 to 62, with 208 dimensions free of exceptions and a clear boundary between the arithmetic checked in Lean 4.36.0 and the geometry that is cited.">
+<meta name="theme-color" content="#070B14">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23DFB15B'%3E%3Crect width='32' height='32' fill='%23070B14' stroke='none'/%3E%3Ccircle cx='16' cy='16' r='12' stroke-width='1.6'/%3E%3Cpath d='M16 4 26.4 22H5.6Z' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#problem">Skip to the text</a>
+
+<header class="mast">
+  <a class="mast-name" href="#top">Klein Hypersurfaces</a>
+  <nav aria-label="Sections">
+    <a href="#problem">Problem</a>
+    <a href="#pinch">GCD</a>
+    <a href="#scale">Scale</a>
+    <a href="#ledger">Ledger</a>
+    <a href="#trust">Trust</a>
+    <a href="#verify">Verify</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <canvas id="astrolabe" role="img" aria-label="A rotating brass astrolabe. The lower plate carries an N-sided polygon whose corners are the coordinates of the Klein hypersurface; threads rise from it to a ring above, where the character's residues sit."></canvas>
+  <div class="hero-copy">
+    <h1>Exceptional Hodge characters of Klein hypersurfaces</h1>
+    <p class="lede">The sets <span class="tex" data-tex="\mathcal{E}^n(\mathcal{K})">ℰⁿ(𝒦)</span> are determined for every even dimension from 2 to 62. In 208 dimensions, the largest being <span class="tex" data-tex="n = 20{,}012">n = 20,012</span>, every exceptional class is algebraic. The arithmetic is checked in Lean 4.36.0 and the geometry is cited. The manuscript awaits specialist review.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="./paper.pdf">Read Paper (PDF)</a>
+      <a class="btn" href="https://github.com/TheLarkInn/klein-hypersurfaces-conjecture1-v2/blob/main/SPECIALIST_REVIEW_DOSSIER.md">Specialist Dossier</a>
+      <a class="btn" href="https://github.com/TheLarkInn/klein-hypersurfaces-conjecture1-v2">Lean 4.36.0 Repo</a>
+    </div>
+  </div>
+  <div class="hero-console">
+    <div class="dial">
+      <label for="dim">Dimension <i>n</i></label>
+      <input id="dim" type="range" min="0" max="7" step="1" value="4" aria-describedby="dim-line">
+      <div class="dial-ticks" id="dim-ticks" aria-hidden="true"></div>
+    </div>
+    <p id="dim-line" class="console-line"></p>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <h2>One cyclic equation, every degree</h2>
+  <div class="prose">
+    <p>Fix an even dimension <span class="tex" data-tex="n">n</span> and write <span class="tex" data-tex="N = n + 2">N = n + 2</span>. The Klein hypersurface of degree <span class="tex" data-tex="m">m</span> couples each coordinate to the next, and the last one back to the first.</p>
+    <div class="tex eq" data-display data-tex="Y_m^n:\quad x_0^{m-1}x_1 + x_1^{m-1}x_2 + \cdots + x_{n+1}^{m-1}x_0 = 0 \;\subset\; \mathbb{P}^{n+1}"><i>Y<sub>m</sub><sup>n</sup></i> : <i>x</i><sub>0</sub><sup>m−1</sup><i>x</i><sub>1</sub> + <i>x</i><sub>1</sub><sup>m−1</sup><i>x</i><sub>2</sub> + ⋯ + <i>x</i><sub>n+1</sub><sup>m−1</sup><i>x</i><sub>0</sub> = 0 ⊂ ℙ<sup>n+1</sup></div>
+    <p>Shioda’s monomial covering relates this variety to a Fermat hypersurface, where Hodge classes split into characters. For Klein hypersurfaces, one character carries the question at each exceptional denominator <span class="tex" data-tex="e">e</span>.</p>
+    <div class="tex eq" data-display data-tex="\alpha_0(e,m) = (1,\, r,\, r^2,\, \dots,\, r^{N-1}), \qquad r \equiv 1 - m \pmod e"><i>α</i><sub>0</sub>(<i>e</i>, <i>m</i>) = (1, <i>r</i>, <i>r</i><sup>2</sup>, …, <i>r</i><sup>N−1</sup>), &nbsp; <i>r</i> ≡ 1 − <i>m</i> (mod <i>e</i>)</div>
+    <p>The degree enters only through <span class="tex" data-tex="r">r</span>. That is how a statement about every <span class="tex" data-tex="m \in \mathbb{N}">m ∈ ℕ</span> becomes a finite list, the set <span class="tex" data-tex="\mathcal{E}^n(\mathcal{K})">ℰⁿ(𝒦)</span> of exceptional denominators. Pastrana and Villaflor proved the reduction (<a href="https://arxiv.org/abs/2611.29763">arXiv:2611.29763</a>), stated Conjecture 1 for <span class="tex" data-tex="n = 4, 6, 8">n = 4, 6, 8</span>, and called their own raw bounds “astronomical, and so they are useless for computer implementation.” The manuscript sharpens those bounds until the sets can be written down.</p>
+
+    <h3>Terminology</h3>
+    <dl class="legend">
+      <div>
+        <dt><svg class="mark mark-zero" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.4 12.2 2.5 2.5 4.9-5.2"/></svg>Zero-exception</dt>
+        <dd>Every denominator in the set gives an algebraic class, for all <span class="tex" data-tex="m">m</span>. The set itself is usually not empty; its members all close. Green also marks Lean-certified steps.</dd>
+      </div>
+      <div>
+        <dt><svg class="mark mark-class" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/></svg>Classified</dt>
+        <dd>The set is completely listed. All but a short, named remainder close, and each open denominator is stated in the ledger below.</dd>
+      </div>
+      <div>
+        <dt><svg class="mark mark-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.4 17.6 11.2-11.2"/></svg>Excluded</dt>
+        <dd>Dimension 6 alone. Its denominator 204 lands exactly on a degree-68 Fermat class whose algebraicity is an open problem.</dd>
+      </div>
+    </dl>
+    <p>These results concern one cyclic family. They do not prove the Hodge Conjecture in general.</p>
+  </div>
+</section>
+
+<section class="pinch" id="pinch">
+  <div class="pinch-head">
+    <h2>Two integers that need not be factored</h2>
+    <div class="prose">
+      <p>When <span class="tex" data-tex="N = 2p">N = 2p</span>, any prime that could still obstruct the classification must divide both <span class="tex" data-tex="2^{4p}-1">2<sup>4p</sup> − 1</span> and <span class="tex" data-tex="3^{4p}-1">3<sup>4p</sup> − 1</span>. At <span class="tex" data-tex="p = 10{,}007">p = 10,007</span> these integers have 12,050 and 19,099 digits. Euclid’s algorithm gives their common divisor without a single prime factor of either. The figure carries out the algorithm on the integers themselves.</p>
+    </div>
+  </div>
+  <canvas id="gcd" role="img" aria-label="Two rings of drifting stars, one for each number. As the Euclidean algorithm runs, both rings contract onto their greatest common divisor."></canvas>
+  <div class="pinch-controls">
+    <fieldset class="choice">
+      <legend>Prime <i>p</i></legend>
+      <div class="choice-row" id="p-choice"></div>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>Exponent</legend>
+      <div class="choice-row">
+        <label><input type="radio" name="expo" value="4" checked><span>4<i>p</i></span></label>
+        <label><input type="radio" name="expo" value="6"><span>6<i>p</i></span></label>
+      </div>
+    </fieldset>
+    <button class="btn btn-solid" id="run-gcd" type="button">Run Euclidean Bézout Pinch</button>
+  </div>
+  <p class="readout" id="gcd-line" aria-live="polite"></p>
+  <p class="caption">Star positions are schematic; the labelled primes are true divisors below 400,000. The ticks around the core are the partial quotients of the division steps, and the lower trace plots the digits of the remainder and of the Bézout witness.</p>
+
+  <div class="theorem">
+    <h3>Zero-factoring master theorem</h3>
+    <div class="theorem-body">
+      <p>Let <span class="tex" data-tex="p \ge 11">p ≥ 11</span> be prime with <span class="tex" data-tex="2p+1">2p+1</span>, <span class="tex" data-tex="4p+1">4p+1</span> and <span class="tex" data-tex="8p+1">8p+1</span> all composite. If</p>
+      <div class="tex eq" data-display data-tex="\gcd(2^{4p}-1,\;3^{4p}-1) = 5 \quad\text{and}\quad \gcd(2^{6p}-1,\;3^{6p}-1) = 7,">gcd(2<sup>4p</sup> − 1, 3<sup>4p</sup> − 1) = 5 &nbsp;and&nbsp; gcd(2<sup>6p</sup> − 1, 3<sup>6p</sup> − 1) = 7,</div>
+      <p>then dimension <span class="tex" data-tex="n = 2p - 2">n = 2p − 2</span> has zero exceptions. The argument covers all eight residue classes of primes mod 30.</p>
+      <p>For each certified <span class="tex" data-tex="p">p</span>, Lean checks primality, the three explicit factorisations that make the neighbours composite, and both GCDs through a stored Bézout witness. It also checks the general exclusion lemmas, such as <span class="tex" data-tex="q^{b-1}(q-1) \notin \{4p, 8p\}">q<sup>b−1</sup>(q−1) ∉ {4p, 8p}</span>. The step from those facts to Hodge classes runs through the manuscript and its cited geometry.</p>
+      <p>How often the two GCDs stay this small is close to a question of Ailon and Rudnick (2004) on <span class="tex" data-tex="\gcd(2^n-1, 3^n-1)">gcd(2ⁿ − 1, 3ⁿ − 1)</span>. The theorem applies to every prime that passes the test. It has been verified for 176 primes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scale" id="scale">
+  <div class="scale-head">
+    <h2>Denominators from 10<sup>4</sup> to 10<sup>6,025.1</sup></h2>
+    <p>Every dimension has a Mersenne denominator, <span class="tex" data-tex="e_N = 2(2^N - 1)">e<sub>N</sub> = 2(2<sup>N</sup> − 1)</span>, which a single telescoping identity closes for all <span class="tex" data-tex="N \ge 3">N ≥ 3</span>. Each arc is one classified dimension, drawn at the size of its <span class="tex" data-tex="e_N">e<sub>N</sub></span>. Drag the figure, or use the slider.</p>
+  </div>
+  <canvas id="dome" role="img" aria-label="Quarter-circle arcs rising from a logarithmic ruler. Each arc marks the size of one dimension's Mersenne denominator, from ten to the four up to ten to the six thousand and twenty-five."></canvas>
+  <div class="scale-controls">
+    <div class="dial dial-wide">
+      <label for="zoom">Window</label>
+      <input id="zoom" type="range" min="0" max="1000" step="1" value="0">
+    </div>
+    <div class="stops" id="stops" role="group" aria-label="Milestones"></div>
+  </div>
+  <p class="readout" id="scale-line" aria-live="polite"></p>
+  <details class="digits">
+    <summary>Print every digit of <i>e</i> for <i>n</i> = 20,012</summary>
+    <p id="digits"></p>
+  </details>
+</section>
+
+<section class="ledger" id="ledger">
+  <div class="ledger-head">
+    <h2>The even dimensions from 2 to 62</h2>
+    <p>Each plate extends in proportion to <span class="tex" data-tex="\log_{10} e_N">log₁₀ e<sub>N</sub></span>, ruled at every second power of ten. Choose a dimension, or one of the three infinite families.</p>
+  </div>
+  <div class="tabs" id="ledger-tabs" role="group" aria-label="Ledger view">
+    <button type="button" data-mode="block" aria-pressed="true"><i>n</i> = 2 to 62</button>
+    <button type="button" data-mode="2p" aria-pressed="false"><i>N</i> = 2<i>p</i></button>
+    <button type="button" data-mode="2pm" aria-pressed="false"><i>N</i> = 2<i>p<sup>m</sup></i></button>
+    <button type="button" data-mode="4pm" aria-pressed="false"><i>N</i> = 4<i>p<sup>m</sup></i></button>
+  </div>
+  <div class="ledger-body">
+    <canvas id="shell" role="img" aria-label="A spiral shell of 31 plates, one for each even dimension from 2 to 62, coloured by status. The same information is in the buttons and panel beside it."></canvas>
+    <div class="folio" id="folio" aria-live="polite"></div>
+  </div>
+  <div class="strip" id="strip" role="group" aria-label="Even dimensions 2 to 62"></div>
+</section>
+
+<section class="trust" id="trust">
+  <h2>The verification boundary</h2>
+  <div class="trust-top">
+    <div class="tabs" id="layers" role="group" aria-label="Highlight a layer">
+      <button type="button" data-focus="all" aria-pressed="true">Whole argument</button>
+      <button type="button" data-focus="A" aria-pressed="false">Layer A: Lean kernel</button>
+      <button type="button" data-focus="B" aria-pressed="false">Layer B: cited geometry</button>
+      <button type="button" data-focus="F" aria-pressed="false">Zero Fermat dependence</button>
+    </div>
+    <p id="layer-line" aria-live="polite"></p>
+  </div>
+  <canvas id="diagram" role="img" aria-label="A commutative diagram of the argument. Green arrows are checked by the Lean kernel, brass arrows are cited geometry or external computation. The separate Fermat manuscript sends no arrow into it."></canvas>
+
+  <div class="referee">
+    <h3>Seven referee questions</h3>
+    <div class="questions" id="questions">
+      <details name="referee" data-focus="q1">
+        <summary>How are arbitrarily large degrees <i>m</i> covered?</summary>
+        <div>
+          <p>The degree matters only through <span class="tex" data-tex="r \equiv 1-m \pmod e">r ≡ 1 − m (mod e)</span>, so each dimension comes down to a finite set of denominators. A pigeonhole bound and exponent monotonicity then put every surviving prime power below an explicit cutoff, with no cap on <i>m</i>.</p>
+          <p><b class="a">Lean:</b> the pigeonhole step <span class="tex" data-tex="\rho \le 2|A|">ρ ≤ 2|A|</span>, the quotient-order bound, monotonicity, and all 2,199 candidate prime cutoffs. <b class="b">Cited:</b> the reduction itself, Pastrana–Villaflor Theorems 0.3 and 3.3.</p>
+        </div>
+      </details>
+      <details name="referee" data-focus="q2">
+        <summary>Which lemma makes the enumeration finite in practice?</summary>
+        <div>
+          <p>Theorem 3.3+, coupled-character elimination. If a prime in <i>A</i> can be coupled to <i>q</i>, it must divide the conductor of a maximal character and drops out of the counting inequality. At <i>n</i> = 10 this cuts the search from 3.60 × 10<sup>13</sup> pairs to 2,902,488.</p>
+          <p><b class="a">Lean:</b> the lemma, as <code>cert_thm33_plus_coupled_character_elimination</code>. <b class="b">Outside Lean:</b> the enumeration that applies it.</p>
+        </div>
+      </details>
+      <details name="referee" data-focus="q3">
+        <summary>Are all exceptional characters accounted for?</summary>
+        <div>
+          <p>Yes, on two conditions that lie outside Lean in the enumerated dimensions: that the factor lists are complete, and that the Chinese-remainder enumeration of the sets is correct. Both can be recomputed independently.</p>
+          <p><b class="a">Lean:</b> every listed prime is rejected or capped, for all exponents at once. <b class="b">Outside Lean:</b> the factor lists and the enumeration. In the zero-factoring families, GCDs replace the factor lists.</p>
+        </div>
+      </details>
+      <details name="referee" data-focus="q4">
+        <summary>Why is <i>n</i> = 6 excluded?</summary>
+        <div>
+          <p>Conjecture 1 itself is settled there: the set is {20, 30, 60, 102, 120, 170, 204, 510}. One member is excluded from the Hodge corollary. For <span class="tex" data-tex="[m]_{204} \in \{20, 44, 128, 152\}">[m]₂₀₄ ∈ {20, 44, 128, 152}</span> the Klein character equals a Fermat class of degree 68 exactly:</p>
+          <div class="tex eq" data-display data-tex="\alpha_0(204,m) = \xi_{68}^{(204)} = (1,13,53,77,157,161,169,185)">α₀(204, m) = ξ₆₈<sup>(204)</sup> = (1, 13, 53, 77, 157, 161, 169, 185)</div>
+          <p>Whether <span class="tex" data-tex="\xi_{68}">ξ₆₈</span> is algebraic is open. It is not claimed as a counterexample. <b class="a">Lean:</b> the equality, for all four residues. All other <i>m</i> in dimension 6 are covered.</p>
+        </div>
+      </details>
+      <details name="referee" data-focus="q5">
+        <summary>Which steps are Lean-certified?</summary>
+        <div>
+          <p>Nineteen Lean 4.36.0 modules contain 95 theorems on Klein hypersurfaces, within a cumulative 164 Hodge certificates, with 0 <code>sorry</code>, 0 <code>native_decide</code>, and only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+          <p>They certify cutoffs, Kubert identities, GCD witnesses and explicit equations. They do not formalise the Hodge theory itself, which belongs to Layer B.</p>
+        </div>
+      </details>
+      <details name="referee" data-focus="F">
+        <summary>Does the argument depend on our Fermat results in degrees 44, 51 and 52?</summary>
+        <div>
+          <p>No. Those three classes contribute nothing here, so a gap in that separate manuscript cannot affect this one. The diagram shows the reduction of each related denominator in <i>n</i> = 4, 6, 8 and 10.</p>
+          <p>Published Fermat results by Shioda, Aoki, Kang and Miranda–Movasati–Rufino–Villaflor are used and cited. <b class="a">Lean:</b> <i>e</i> = 220, 510 and 204. <b class="b">Outside Lean:</b> <i>e</i> = 52, 102 and 156, by rank checks and Corollary 0.5.</p>
+        </div>
+      </details>
+      <details name="referee" data-focus="q7">
+        <summary>What does the timestamp establish?</summary>
+        <div>
+          <p>Only a date. The archive’s manifest carries the RFC 3161 timestamp <code>0x0B2DD7B8</code> (FreeTSA, 27 December 2026, 14:41:38 GMT). It does not bear on correctness or originality.</p>
+          <p>Both remain matters for specialist peer review.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="verify" id="verify">
+  <h2>Formal verification</h2>
+  <div class="verify-grid">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Lean module ledger">
+      <table>
+        <thead><tr><th scope="col">Module</th><th scope="col">Mathematical content</th><th scope="col" class="num">Theorems</th></tr></thead>
+        <tbody id="modules"></tbody>
+      </table>
+    </div>
+    <div class="verify-side">
+      <h3>Reproduction</h3>
+      <p>The nineteen modules are self-contained and check against Lean 4.36.0 with Mathlib. They are numbered here in repository order.</p>
+      <pre tabindex="0"><code>git clone \
+  https://github.com/TheLarkInn/klein-hypersurfaces-conjecture1-v2
+cd klein-hypersurfaces-conjecture1-v2
+sha256sum -c SHA256SUMS.txt
+bash verify_all.sh</code></pre>
+      <h3>Citation</h3>
+      <pre tabindex="0"><code>@misc{larkin2026kleinconjecture1v2,
+  author       = {Sean Larkin},
+  title        = {Klein Hypersurfaces Conjecture 1 (v2)},
+  year         = {2026},
+  month        = dec,
+  howpublished = {GitHub repository},
+  url          = {https://github.com/TheLarkInn/
+                  klein-hypersurfaces-conjecture1-v2}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="open">
+  <h2>Open denominators</h2>
+  <div class="close-body">
+    <p>In sixteen of the thirty-one dimensions, some class is not known to be algebraic. Each reduces to an explicit combination of Fermat classes. Independent factorisation of the candidate prime lists, and an independent enumeration of the sets, would test the part of the argument that lies outside Lean.</p>
+    <ul class="open-list" id="open-list"></ul>
+    <div class="actions">
+      <a class="btn btn-solid" href="./paper.pdf">Read Paper (PDF)</a>
+      <a class="btn" href="https://github.com/TheLarkInn/klein-hypersurfaces-conjecture1-v2/issues">Report an error</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <h2>References</h2>
+  <ol>
+    <li>N. Ailon and Z. Rudnick, <cite>Torsion points on curves and common divisors of a<sup>k</sup> − 1 and b<sup>k</sup> − 1</cite>, Acta Arith. 113 (2004), 31–38.</li>
+    <li>N. Aoki, <cite>Some new algebraic cycles on Fermat varieties</cite>, J. Math. Soc. Japan 39 (1987), 385–396.</li>
+    <li>Y. Bugeaud, P. Corvaja and U. Zannier, <cite>An upper bound for the G.C.D. of a<sup>n</sup> − 1 and b<sup>n</sup> − 1</cite>, Math. Z. 243 (2003), 79–84.</li>
+    <li>H. Kang, <cite>The Hodge conjecture for Fermat fourfolds</cite>, Math. Res. Lett. 23 (2016), 1117–1128.</li>
+    <li>M. Miranda, H. Movasati, L. Rufino and R. Villaflor, <cite>Lengths of Hodge characters in Fermat varieties</cite>, arXiv:2609.27301v2 (2026).</li>
+    <li>M. Pastrana and R. Villaflor, <cite>Hodge cycles of Klein hypersurfaces</cite>, arXiv:2611.29763v2 (2026).</li>
+    <li>T. Shioda, <cite>The Hodge conjecture for Fermat varieties</cite>, Math. Ann. 245 (1979), 175–184.</li>
+  </ol>
+  <p>Sean Larkin, December 2026. Released under CC0 1.0.</p>
+</footer>
+
+<noscript><p class="noscript">The five figures need JavaScript. The text, the referee answers and the links work without it.</p></noscript>
+</body>
+</html>

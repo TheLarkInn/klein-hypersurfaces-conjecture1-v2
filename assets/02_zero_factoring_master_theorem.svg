@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520">
+
+  <defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="ah-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <linearGradient id="fiberGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#EEF2FF" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="quadGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="1072" height="512" rx="14" fill="#FAFBFD" stroke="#D8E0EA" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#0F172A">Zero-Factoring Master Theorem: Euclidean GCD Intersection Bypassing 12,050-Digit Factoring</text>
+  <text x="28" y="58" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569">Why we never factor 2^(4p) − 1 or 3^(4p) − 1: two Bézout GCD identities pinch the prime intersection directly to {5} and {7}</text>
+  <line x1="28" y1="70" x2="1052" y2="70" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Left Panel: Intersecting Divisor Venn Geometry -->
+  <rect x="28" y="84" width="540" height="406" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="44" y="98" width="254" height="19" rx="9.5" fill="#4338CA"/>
+  <text x="171.0" y="111" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">DIVISOR INTERSECTION GEOMETRY</text>
+  <text x="44" y="134" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">Candidate exceptional prime q must divide BOTH 2^(4p)−1 AND 3^(4p)−1:</text>
+
+  <!-- Two huge overlapping circles -->
+  <circle cx="212" cy="272" r="126" fill="#DBEAFE" fill-opacity="0.55" stroke="#2563EB" stroke-width="2.2"/>
+  <circle cx="384" cy="272" r="126" fill="#E0E7FF" fill-opacity="0.55" stroke="#4338CA" stroke-width="2.2"/>
+  <!-- Highlighted tiny lens intersection core -->
+  <ellipse cx="298" cy="272" rx="34" ry="52" fill="#D1FAE5" stroke="#047857" stroke-width="2.6"/>
+  <text x="298" y="264" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#065F46">gcd = 5</text>
+  <text x="298" y="282" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#047857">(or 7)</text>
+  <text x="298" y="298" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" fill="#065F46">ONLY q ∈ {5,7}</text>
+
+  <text x="150" y="248" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">Primes | (2^(4p)−1)</text>
+  <text x="150" y="268" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">12,050 digits at</text>
+  <text x="150" y="284" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">p = 10,007</text>
+  <text x="150" y="306" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">NEVER FACTORED!</text>
+
+  <text x="446" y="248" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3730A3">Primes | (3^(4p)−1)</text>
+  <text x="446" y="268" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">19,099 digits at</text>
+  <text x="446" y="284" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">p = 10,007</text>
+  <text x="446" y="306" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">NEVER FACTORED!</text>
+
+  <!-- Bézout identity callout -->
+  <rect x="50" y="418" width="496" height="54" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="298" y="440" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#0F172A">u · (2^(4p) − 1) + v · (3^(4p) − 1) = 5   (14,339-digit Bézout cert)</text>
+  <text x="298" y="458" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">Lean 4.36.0 checks binary mod-exp in milliseconds — links to Ailon–Rudnick (2004).</text>
+
+  <!-- Right Panel: 3 Infinite Family Branching Tree -->
+  <rect x="584" y="84" width="468" height="406" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="600" y="98" width="250" height="19" rx="9.5" fill="#047857"/>
+  <text x="725.0" y="111" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">3 CERTIFIED INFINITE FAMILIES</text>
+
+  <!-- Root node -->
+  <rect x="708" y="138" width="220" height="44" rx="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="818" y="158" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Zero-Factoring Master Thm</text>
+  <text x="818" y="173" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">All 8 classes mod 30 · p ≥ 11</text>
+
+  <!-- 3 branch curves -->
+  <path d="M 755 182 C 700 210, 675 220, 675 248" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#ah-blue)"/>
+  <path d="M 818 182 L 818 248" fill="none" stroke="#4338CA" stroke-width="2" marker-end="url(#ah-blue)"/>
+  <path d="M 881 182 C 936 210, 961 220, 961 248" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#ah-green)"/>
+
+  <!-- Branch 1 -->
+  <rect x="606" y="252" width="138" height="142" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="675" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">N = 2p</text>
+  <text x="675" y="294" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">Complete Series</text>
+  <text x="675" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">195+ zero-exc</text>
+  <text x="675" y="334" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">n = 1,260</text>
+  <text x="675" y="352" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">n = 10,016</text>
+  <text x="675" y="370" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#047857">n = 20,012</text>
+
+  <!-- Branch 2 -->
+  <rect x="752" y="252" width="132" height="142" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="818" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3730A3">N = 2p^m</text>
+  <text x="818" y="294" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">Stage</text>
+  <text x="818" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">CRT zero-gap</text>
+  <text x="818" y="334" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">n = 96 (2·7²)</text>
+  <text x="818" y="352" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">n = 720</text>
+  <text x="818" y="370" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#4338CA">n = 1,920</text>
+
+  <!-- Branch 3 -->
+  <rect x="892" y="252" width="142" height="142" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="963" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">N = 4p^m</text>
+  <text x="963" y="294" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">Stage</text>
+  <text x="963" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">p ≥ 19, m ≥ 1</text>
+  <text x="963" y="334" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">n = 74, 1410</text>
+  <text x="963" y="352" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">n = 2586, 4650</text>
+  <text x="963" y="370" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#047857">n = 5,970</text>
+
+  <!-- Bottom stat -->
+  <rect x="606" y="418" width="428" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="820" y="440" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">208 Certified Zero-Exception Klein Dimensions</text>
+  <text x="820" y="458" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">Plus prime-power totient exclusion q^(b−1)(q−1) ∉ {4p, 8p} &amp; universal q = 7 elimination.</text>
+
+</svg>

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these verified certificates, constructions, or manuscripts, please cite this repository."
+title: "Klein Hypersurfaces Conjecture 1 (v2): Unbroken 31/31 n = 2..62, 208 Zero-Exception Dimensions to n = 20,012, and Zero-Factoring Infinite Families N = 2p^m, 4p^m (Lean 4.36.0)"
+type: software
+authors:
+  - family-names: "Larkin"
+    given-names: "Sean"
+    alias: "TheLarkInn"
+date-released: "2026-12-27"
+version: "1.0.0"
+repository-code: "https://github.com/TheLarkInn/klein-hypersurfaces-conjecture1-v2"
+license: "CC0-1.0"
+abstract: "19 independently verified Lean 4.36.0 modules (95 Klein / 164 cumulative Hodge certificates, 0 sorry, 0 native_decide) sealing unbroken even dimensions n = 2..62, certifying 208 zero-exception Klein dimensions up to every Klein 20,012-fold (e ~ 10^6025.1) via a Zero-Factoring Master Theorem, with transparent Layer A vs Layer B specialist audit."
+keywords:
+  - "Klein hypersurfaces"
+  - "Hodge Conjecture"
+  - "Conjecture 1"
+  - "Lean 4"
+  - "algebraic geometry"
